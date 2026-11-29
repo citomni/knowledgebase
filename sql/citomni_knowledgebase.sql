@@ -1,9 +1,7 @@
-/*M!999999\- enable the sandbox mode */ 
--- MariaDB dump 10.19-11.4.9-MariaDB, for Win64 (AMD64)
+-- MariaDB dump
 --
 -- Host: 127.0.0.1    Database: citomni
 -- ------------------------------------------------------
--- Server version	11.4.9-MariaDB
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -20,7 +18,6 @@
 -- Table structure for table `know_bases`
 --
 
-DROP TABLE IF EXISTS `know_bases`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `know_bases` (
@@ -41,6 +38,7 @@ CREATE TABLE `know_bases` (
 --
 -- Dumping data for table `know_bases`
 --
+-- ORDER BY:  `id`
 
 LOCK TABLES `know_bases` WRITE;
 /*!40000 ALTER TABLE `know_bases` DISABLE KEYS */;
@@ -53,7 +51,6 @@ UNLOCK TABLES;
 -- Table structure for table `know_chunks`
 --
 
-DROP TABLE IF EXISTS `know_chunks`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `know_chunks` (
@@ -78,6 +75,7 @@ CREATE TABLE `know_chunks` (
 --
 -- Dumping data for table `know_chunks`
 --
+-- ORDER BY:  `id`
 
 LOCK TABLES `know_chunks` WRITE;
 /*!40000 ALTER TABLE `know_chunks` DISABLE KEYS */;
@@ -768,7 +766,6 @@ UNLOCK TABLES;
 -- Table structure for table `know_documents`
 --
 
-DROP TABLE IF EXISTS `know_documents`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `know_documents` (
@@ -796,6 +793,7 @@ CREATE TABLE `know_documents` (
 --
 -- Dumping data for table `know_documents`
 --
+-- ORDER BY:  `id`
 
 LOCK TABLES `know_documents` WRITE;
 /*!40000 ALTER TABLE `know_documents` DISABLE KEYS */;
@@ -808,7 +806,6 @@ UNLOCK TABLES;
 -- Table structure for table `know_embeddings`
 --
 
-DROP TABLE IF EXISTS `know_embeddings`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `know_embeddings` (
@@ -828,6 +825,7 @@ CREATE TABLE `know_embeddings` (
 --
 -- Dumping data for table `know_embeddings`
 --
+-- ORDER BY:  `id`
 
 LOCK TABLES `know_embeddings` WRITE;
 /*!40000 ALTER TABLE `know_embeddings` DISABLE KEYS */;
@@ -1526,7 +1524,6 @@ UNLOCK TABLES;
 -- Table structure for table `know_query_log`
 --
 
-DROP TABLE IF EXISTS `know_query_log`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `know_query_log` (
@@ -1550,6 +1547,7 @@ CREATE TABLE `know_query_log` (
 --
 -- Dumping data for table `know_query_log`
 --
+-- ORDER BY:  `id`
 
 LOCK TABLES `know_query_log` WRITE;
 /*!40000 ALTER TABLE `know_query_log` DISABLE KEYS */;
@@ -1560,7 +1558,6 @@ UNLOCK TABLES;
 -- Table structure for table `know_synonym_groups`
 --
 
-DROP TABLE IF EXISTS `know_synonym_groups`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `know_synonym_groups` (
@@ -1579,6 +1576,7 @@ CREATE TABLE `know_synonym_groups` (
 --
 -- Dumping data for table `know_synonym_groups`
 --
+-- ORDER BY:  `id`
 
 LOCK TABLES `know_synonym_groups` WRITE;
 /*!40000 ALTER TABLE `know_synonym_groups` DISABLE KEYS */;
@@ -1589,7 +1587,6 @@ UNLOCK TABLES;
 -- Table structure for table `know_synonym_terms`
 --
 
-DROP TABLE IF EXISTS `know_synonym_terms`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `know_synonym_terms` (
@@ -1612,6 +1609,7 @@ CREATE TABLE `know_synonym_terms` (
 --
 -- Dumping data for table `know_synonym_terms`
 --
+-- ORDER BY:  `id`
 
 LOCK TABLES `know_synonym_terms` WRITE;
 /*!40000 ALTER TABLE `know_synonym_terms` DISABLE KEYS */;
@@ -1622,7 +1620,6 @@ UNLOCK TABLES;
 -- Table structure for table `know_units`
 --
 
-DROP TABLE IF EXISTS `know_units`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `know_units` (
@@ -1654,6 +1651,7 @@ CREATE TABLE `know_units` (
 --
 -- Dumping data for table `know_units`
 --
+-- ORDER BY:  `id`
 
 LOCK TABLES `know_units` WRITE;
 /*!40000 ALTER TABLE `know_units` DISABLE KEYS */;
@@ -2515,4 +2513,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-10-15 17:19:57
+-- Dump completed
