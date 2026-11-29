@@ -74,9 +74,6 @@ return [
 * **(Optional) CLI command(s)**:
   * **Best practice:** extend `\CitOmni\Kernel\Command\BaseCommand`
 
-* **(Optional) Model(s)**:
-  * **Best practice:** extend `\CitOmni\Kernel\Model\BaseModel`
-
 ### Constructor contract (best practice)
 
 When extending the CitOmni base classes, the expected constructor shape is:
@@ -208,7 +205,7 @@ namespace CitOmni\Knowledgebase\Controller;
 
 use CitOmni\Kernel\Controller\BaseController;
 
-final class HelloController extends BaseController {
+class HelloController extends BaseController {
 
 	protected function init(): void {
 		// Read/validate $this->routeConfig if needed
@@ -236,17 +233,19 @@ namespace CitOmni\Knowledgebase\Command;
 
 use CitOmni\Kernel\Command\BaseCommand;
 
-final class HelloCommand extends BaseCommand {
+class HelloCommand extends BaseCommand {
 
-	protected function init(): void {
-		// Validate/normalize $this->options if needed
+	protected function signature(): array {
+		return [
+			'arguments' => [
+				'name' => ['description' => 'Who to greet', 'default' => 'world'],
+			],
+		];
 	}
 
-	public function run(array $argv = []): int {
-		$name = $argv[0] ?? ($this->options['default_name'] ?? 'world');
-		$line = $this->app->greeting->make($name);
-		\fwrite(\STDOUT, $line . \PHP_EOL);
-		return 0;
+	protected function execute(): int {
+		$this->stdout($this->app->greeting->make($this->argString('name')));
+		return self::SUCCESS;
 	}
 }
 ```
@@ -275,7 +274,7 @@ $app->warmCache(true, true);
 
 ## Coding & documentation conventions
 
-* PHP **8.2+**, PSR-1/PSR-4
+* PHP **8.5+**, PSR-1/PSR-4
 * **PascalCase** classes, **camelCase** methods/vars, **UPPER_SNAKE_CASE** constants
 * **K&R braces**, **tabs** for indentation
 * PHPDoc & inline comments in **English**
