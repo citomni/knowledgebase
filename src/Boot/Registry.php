@@ -28,7 +28,7 @@ namespace CitOmni\KnowledgeBase\Boot;
  * - Commands go in COMMANDS_CLI and routes in ROUTES_HTTP, never in a service map or a cfg
  *   constant.
  */
-final class Registry {
+class Registry {
 
 	/**
 	 * Services for HTTP and CLI.

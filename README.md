@@ -138,7 +138,7 @@ namespace CitOmni\Knowledgebase\Boot;
  * - Services and cfg that work in both modes go in MAP_COMMON and CFG_COMMON. A mode-specific
  *   constant (MAP_HTTP, MAP_CLI, CFG_HTTP, CFG_CLI) holds only values that depend on one runtime.
  */
-final class Registry {
+class Registry {
 
 	/** Services for HTTP and CLI. */
 	public const array MAP_COMMON = [
