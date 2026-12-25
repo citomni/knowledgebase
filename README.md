@@ -1,5 +1,10 @@
 # knowledgebase
 
+> [!CAUTION]
+> **Unfinished and archived.** This package is work in progress, and its development is paused. It is not ready for production and receives no updates.
+>
+> Most of this README is still the text of [citomni/provider-skeleton](https://github.com/citomni/provider-skeleton). It shows classes that the package does not have, and leaves out what it does have: the `retriever` service, the `know:` commands and the schema in `sql/`.
+
 A CitOmni provider based on citomni/provider-skeleton
 
 ## Repository
@@ -7,7 +12,7 @@ https://github.com/citomni/knowledgebase
 
 ---
 
-**CitOmni Knowledgebase** is a minimal, deterministic **CitOmni provider** (PHP 8.2+) – more requests per watt.
+**CitOmni Knowledgebase** is a minimal, deterministic **CitOmni provider** (PHP 8.5+) – more requests per watt.
 Contributes **config**, **services**, and **HTTP routes** via a package **Registry**, with optional
 **controllers**, **commands**, and **models** – more requests per watt.
 
@@ -18,7 +23,7 @@ Contributes **config**, **services**, and **HTTP routes** via a package **Regist
 
 ## Requirements
 
-- PHP **8.2+**
+- PHP **8.5+**
 - Composer
 - `citomni/kernel` (required)
 - Optional: `citomni/http` (for HTTP routes/controllers), `citomni/cli` (for commands)
@@ -37,7 +42,7 @@ Enable the provider in your app:
 <?php
 // app/config/providers.php
 return [
-	\CitOmni\Knowledgebase\Boot\Registry::class,
+	\CitOmni\KnowledgeBase\Boot\Registry::class,
 ];
 ```
 
@@ -129,7 +134,7 @@ Inside `src/Boot/Registry.php`:
 <?php
 declare(strict_types=1);
 
-namespace CitOmni\Knowledgebase\Boot;
+namespace CitOmni\KnowledgeBase\Boot;
 
 /**
  * Registry: Boot contributions of citomni/knowledgebase.
@@ -142,7 +147,7 @@ class Registry {
 
 	/** Services for HTTP and CLI. */
 	public const array MAP_COMMON = [
-		'greeting' => \CitOmni\Knowledgebase\Service\GreetingService::class,
+		'greeting' => \CitOmni\KnowledgeBase\Service\GreetingService::class,
 	];
 
 	/** Cfg baseline for HTTP and CLI. */
@@ -156,7 +161,7 @@ class Registry {
 	/** HTTP routes. */
 	public const array ROUTES_HTTP = [
 		'/hello' => [
-			'controller' => \CitOmni\Knowledgebase\Controller\HelloController::class,
+			'controller' => \CitOmni\KnowledgeBase\Controller\HelloController::class,
 			'action'     => 'index',
 			'methods'    => ['GET'],
 		],
@@ -172,7 +177,7 @@ class Registry {
 <?php
 declare(strict_types=1);
 
-namespace CitOmni\Knowledgebase\Service;
+namespace CitOmni\KnowledgeBase\Service;
 
 use CitOmni\Kernel\Service\BaseService;
 
@@ -201,7 +206,7 @@ final class GreetingService extends BaseService {
 <?php
 declare(strict_types=1);
 
-namespace CitOmni\Knowledgebase\Controller;
+namespace CitOmni\KnowledgeBase\Controller;
 
 use CitOmni\Kernel\Controller\BaseController;
 
@@ -229,7 +234,7 @@ class HelloController extends BaseController {
 <?php
 declare(strict_types=1);
 
-namespace CitOmni\Knowledgebase\Command;
+namespace CitOmni\KnowledgeBase\Command;
 
 use CitOmni\Kernel\Command\BaseCommand;
 
